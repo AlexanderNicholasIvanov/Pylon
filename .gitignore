@@ -26,6 +26,7 @@ override.tf.json
 # AWS / secrets
 .env
 .env.*
+!.env.example
 *.pem
 credentials
 config

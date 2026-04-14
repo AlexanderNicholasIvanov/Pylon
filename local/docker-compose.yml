@@ -1,0 +1,20 @@
+name: pylon
+
+services:
+  terraria:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      network: host
+    image: pylon/terraria:local
+    container_name: pylon-terraria
+    restart: unless-stopped
+    stop_signal: SIGTERM
+    stop_grace_period: 120s
+    ports:
+      - "${PYLON_PORT:-7777}:7777/tcp"
+    env_file:
+      - path: .env
+        required: true
+    volumes:
+      - ./data:/data
